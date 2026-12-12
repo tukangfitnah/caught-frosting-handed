@@ -41,6 +41,7 @@ def copy_atomically(source: Path, target: Path) -> None:
     try:
         with os.fdopen(fd, "wb") as out, source.open("rb") as src:
             shutil.copyfileobj(src, out, length=64 * 1024)
+        os.chmod(tmp_name, 0o644)
         os.replace(tmp_name, target)
     except BaseException:
         try:
